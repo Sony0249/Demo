@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="9bb1e100-9a38-455f-9c86-1d49db6d96ac" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="git_demoFlow" doc:id="feabdf5d-7f0e-4667-9d99-25f18f92e999" >
+		<http:listener doc:name="Listener" doc:id="be7c48d8-b73b-4f95-bbe0-ce9aa815bb2f" config-ref="HTTP_Listener_config" path="/demo"/>
+		<set-payload value='#["Hi, This is a git demo"]' doc:name="Set Payload" doc:id="ff344f4e-eaa5-4b84-9c10-e13f283dfc6f" />
+	</flow>
+</mule>
